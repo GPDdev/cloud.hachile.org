@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f6f5ed">
+  <meta name="theme-color" content="#100f1b">
   <title>Cloudsdale | Skyblue Mornbreeze</title>
   <meta name="description" content="I’m Skyblue Mornbreeze, a little blue pegasus living in Cloudsdale. Visit my sketchbook, listen to my favorite music, or leave me a note.">
   <link rel="canonical" href="https://cloud.hachile.org/en/">
@@ -11,53 +11,69 @@
   <link rel="alternate" hreflang="en" href="https://cloud.hachile.org/en/">
   <link rel="icon" type="image/png" href="../assets/mark.png">
   <meta property="og:image" content="https://cloud.hachile.org/assets/room-poster.webp">
-  <link rel="stylesheet" href="../style.css?v=cottage-1">
-  <script defer src="../cloud.js?v=cottage-1"></script>
-  <noscript><style>.view-switch,.room-tools{display:none!important}.journal{display:grid!important}</style></noscript>
+  <link rel="stylesheet" href="../style.css?v=atelier-2">
+  <script defer src="../cloud.js?v=atelier-2"></script>
+  <link rel="modulepreload" href="../room/vendor/three.module.min.js">
+  <noscript><style>.view-switch,.room-tools,.panels,.room-stage canvas{display:none!important}.room-pin{visibility:visible!important}</style></noscript>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header class="masthead">
-    <a class="brand" href="./" aria-label="Cloudsdale | Skyblue Mornbreeze"><img src="../assets/mark.png" alt="" width="36" height="36"><span>Cloudsdale</span></a>
-    <nav class="nav" aria-label="Navigation">
-      <a href="#main">Home</a>
-      <a class="" href="https://gallery.hachile.org/" data-open="album">Sketchbook</a>
-      <a class="" href="https://home.hachile.org/en/#discussion" data-open="mail">Contact</a>
-    </nav>
-    <div class="utility">
-      <div class="view-switch" role="group" aria-label="View mode">
-        <button type="button" data-view-choice="scene" aria-pressed="true">Scene</button>
-        <button type="button" data-view-choice="journal" aria-pressed="false">Journal</button>
+    <div class="bar">
+      <a class="brand" data-room-home href="#main" aria-label="Cloudsdale | Skyblue Mornbreeze">
+        <img src="../assets/studio.webp" alt="" width="50" height="50">
+        <span><strong>Skyblue</strong><small>天蓝晨风 / Pegasus Bluie</small></span>
+      </a>
+      <nav id="navigation" class="nav" aria-label="Navigation">
+        <a href="#main" data-room-home>Home</a>
+        <a class="" href="https://sky.hachile.org/" data-open="works">Studio</a>
+        <a class="" href="https://gallery.hachile.org/" data-open="album">OC gallery</a>
+        <a class="" href="https://home.hachile.org/en/#discussion" data-open="mail">Contact</a>
+      </nav>
+      <div class="utility">
+        <details class="languages"><summary aria-label="Language">EN</summary>
+          <div><a href="../" lang="zh-CN">简体中文</a><a href="./" lang="en">English</a></div>
+        </details>
+        <div class="view-switch" role="group" aria-label="View mode">
+          <button type="button" data-view-choice="scene" aria-pressed="true">Room</button>
+          <button type="button" data-view-choice="journal" aria-pressed="false">Classic</button>
+        </div>
+        <button type="button" class="menu" aria-label="Menu" aria-controls="navigation" aria-expanded="false">☰</button>
       </div>
-      <a class="lang" href="../" hreflang="zh-CN" lang="zh-CN" aria-label="切换至中文">中文</a>
     </div>
   </header>
   <main id="main" class="wrap">
     <section class="scene" aria-labelledby="scene-title">
+      <h1 id="scene-title" class="sr">Cloudsdale Cottage</h1>
       <div class="room-stage" data-room>
         <picture class="room-poster">
-          <source media="(max-width: 680px)" srcset="../assets/room-poster-mobile.webp">
-          <img src="../assets/room-poster.webp" alt="Skyblue’s cottage above the clouds, with an easel and a writing desk beside the arched windows." fetchpriority="high">
+          <source media="(max-aspect-ratio: 4/5)" srcset="../assets/room-poster-mobile.webp?v=2">
+          <img src="../assets/room-poster.webp?v=2" alt="A desk in front of two arched windows, fifteen pony pictures on the left wall, and a clapperboard beneath a mirror on the right." fetchpriority="high">
         </picture>
         <canvas data-room-canvas tabindex="0" aria-label="3D view of the Cloudsdale cottage" aria-describedby="camera-help"></canvas>
-        <a class="room-pin" href="https://pony.hachile.org/en/#about" data-open="profile" data-room-pin="profile"><i aria-hidden="true"></i>Skyblue Mornbreeze</a>
-        <a class="room-pin" href="https://gallery.hachile.org/" data-open="album" data-room-pin="album"><i aria-hidden="true"></i>Sketchbook</a>
-        <a class="room-pin" href="https://home.hachile.org/en/#discussion" data-open="mail" data-room-pin="mail"><i aria-hidden="true"></i>Mailbox</a>
-      </div>
-      <div class="room-bar">
-        <div class="room-caption">
-          <h1 id="scene-title">Cloudsdale Cottage</h1>
-          <p class="camera-help" id="camera-help"><span class="drag-help">Drag or use the arrow keys to look around. Select an object to explore.</span><span class="touch-help">Swipe sideways to look around. Tap an object to explore.</span></p>
-          <p class="still-help">Choose Skyblue, the sketchbook, or the mailbox.</p>
-        </div>
-        <div class="room-tools">
-          <div class="room-zoom" role="group" aria-label="Camera distance">
-            <button type="button" data-room-zoom="out" aria-label="Zoom out" title="Zoom out">−</button>
-            <button type="button" data-room-zoom="in" aria-label="Zoom in" title="Zoom in">+</button>
-          </div>
-          <button class="room-reset" type="button" data-room-reset><span aria-hidden="true">⟲</span> Reset view</button>
-          <button class="light-switch" type="button" data-light-switch aria-pressed="false" aria-label="Night scene"><span aria-hidden="true">☾</span> <span data-light-text>Night</span></button>
-        </div>
+        <a class="room-pin" href="https://pony.hachile.org/en/#about" data-open="profile" data-room-pin="profile">About Skyblue</a>
+        <a class="room-pin" href="https://gallery.hachile.org/" data-open="album" data-room-pin="album">Picture wall</a>
+        <a class="room-pin" href="https://home.hachile.org/en/#discussion" data-open="mail" data-room-pin="mail">Mailbox</a>
+        <a class="room-pin" href="https://sky.hachile.org/" data-open="works" data-room-pin="works">Studio</a>
+        <button type="button" class="room-pin" data-room-pin="lamp" aria-pressed="false">Desk lamp</button>
+        <button type="button" class="room-pin" data-room-pin="spot" aria-pressed="false">Wall light</button>
+        <button class="back" data-room-home type="button">← Back to home</button>
+        <select class="time" data-light-switch aria-label="Lighting">
+          <option value="auto">Auto</option>
+          <option value="day">Day</option>
+          <option value="night">Night</option>
+        </select>
+        <details class="panels">
+          <summary>How to explore?</summary>
+          <div><p id="camera-help">Drag or use the arrow keys to look around. Scroll or pinch to zoom. Select the clock for my profile, the letters to write to me, or the clapperboard for projects. Both lamps are switches.</p>
+          <p>Select the picture wall, then a print. Press Esc to step back.</p>
+          <div class="room-tools">
+            <button type="button" data-room-zoom="out" aria-label="Zoom out">−</button>
+            <button type="button" data-room-zoom="in" aria-label="Zoom in">+</button>
+            <button type="button" data-room-reset>Reset</button>
+            <button type="button" data-room-motion aria-pressed="true">Parallax</button>
+          </div></div>
+        </details>
       </div>
     </section>
     <section class="journal" id="journal" aria-labelledby="journal-title">
@@ -86,14 +102,21 @@
       <a href="https://home.hachile.org/en/"><strong>Gunpowder Central</strong><span>My home in the human world</span><b aria-hidden="true">↗</b></a>
     </div></section>
   </main>
-  <footer class="foot"><span>© Skyblue Mornbreeze</span><a class="" href="https://home.hachile.org/en/#discussion" data-open="mail">Mailbox ↗</a><a href="https://site.hachile.org/terms/en/#works">Credits &amp; privacy</a></footer>
+  <footer class="foot">
+    <div>© 2026 Skyblue Mornbreeze<br>Cloudsdale, Equestria</div>
+    <a href="https://site.hachile.org/terms/en/#works">Credits &amp; privacy</a>
+  </footer>
+  <dialog id="works" class="modal" aria-labelledby="works-title"><button class="close" type="button" data-close aria-label="Close">×</button>
+    <p class="location">Cloudsdale</p><h2 id="works-title">Skyblue’s studio</h2>
+    <div class="place-list"><a href="https://sky.hachile.org/"><strong>Sky</strong><span>My map of Equestria</span></a><a href="https://pony.hachile.org/en/"><strong>Pony</strong><span>My pony scrapbook and playlist</span></a><a href="https://ponylonia.hachile.org/"><strong>Ponylonia</strong><span>My robot pony project</span></a><a href="https://home.hachile.org/en/"><strong>Gunpowder Central</strong><span>My home in the human world</span></a></div>
+  </dialog>
   <dialog id="profile" class="modal" aria-labelledby="profile-title"><button class="close" type="button" data-close aria-label="Close">×</button><div class="profile-layout">
     <img src="../assets/skyblue.webp" alt="Skyblue spreads both wings, forehooves tucked together." width="900" height="852" loading="lazy">
     <div><p class="location">Pegasus Bluie</p><h2 id="profile-title">Skyblue Mornbreeze</h2><p>In the Brony community I also go by Pegasus Bluie. My friends call me Tianlan, Little Blue, or just Skyblue.</p><p>My Lyra Heartstrings plush comes along on photo walks. Back home, I practice drawing, write pony stories, and experiment with electronic music.</p><p>In the human world I study robotics at Tongji University. One day I’d love to build a robot pony like Sweetiebot.</p><a class="action" href="https://pony.hachile.org/en/">Open my scrapbook ↗</a></div>
   </div></dialog>
   <dialog id="album" class="modal" aria-labelledby="album-title"><button class="close" type="button" data-close aria-label="Close">×</button><div class="gallery-layout">
-    <div class="gallery-photo"><figure data-slide ><img src="../assets/cloud-portrait.webp" alt="Skyblue leans on a white cloud with one wing peeking out." loading="lazy"><figcaption>Up in the clouds</figcaption></figure><figure data-slide hidden><img src="../assets/studio.webp" alt="Against a pink backdrop, Skyblue raises one forehoof with a starry-eyed look." loading="lazy"><figcaption>Stars in my eyes</figcaption></figure><figure data-slide hidden><img src="../assets/sketchbook.webp" alt="A little pegasus in round sunglasses with a lock of golden mane beside the frame." loading="lazy"><figcaption>Round sunglasses</figcaption></figure><figure data-slide hidden><img src="../assets/skyblue.webp" alt="Skyblue spreads both wings, forehooves tucked together." loading="lazy"><figcaption>Wings out</figcaption></figure></div>
-    <div class="gallery-info"><h2 id="album-title">Sketchbook</h2><div class="gallery-controls"><button type="button" data-step="-1" aria-label="Previous image">←</button><output aria-live="polite">1 / 4</output><button type="button" data-step="1" aria-label="Next image">→</button></div><a href="https://gallery.hachile.org/">Visit the gallery ↗</a></div>
+    <div class="gallery-photo"><figure data-slide ><img src="../assets/cloud-portrait.webp" alt="Skyblue leans on a white cloud with one wing peeking out." loading="lazy"><figcaption>Up in the clouds</figcaption></figure><figure data-slide hidden><img src="../assets/studio.webp" alt="Against a pink backdrop, Skyblue raises one forehoof with a starry-eyed look." loading="lazy"><figcaption>Stars in my eyes</figcaption></figure><figure data-slide hidden><img src="../assets/sketchbook.webp" alt="A little pegasus in round sunglasses with a lock of golden mane beside the frame." loading="lazy"><figcaption>Round sunglasses</figcaption></figure><figure data-slide hidden><img src="../assets/skyblue.webp" alt="Skyblue spreads both wings, forehooves tucked together." loading="lazy"><figcaption>Wings out</figcaption></figure><figure data-slide hidden><img src="../assets/fly.gif" alt="Flying over Cloudsdale" loading="lazy"><figcaption>Flying over Cloudsdale</figcaption></figure><figure data-slide hidden><img src="../assets/portrait-3.png" alt="Ready for takeoff" loading="lazy"><figcaption>Ready for takeoff</figcaption></figure><figure data-slide hidden><img src="../assets/laugh.gif" alt="A good laugh" loading="lazy"><figcaption>A good laugh</figcaption></figure><figure data-slide hidden><img src="../assets/portrait-6.png" alt="Skyblue in the sun" loading="lazy"><figcaption>Skyblue in the sun</figcaption></figure><figure data-slide hidden><img src="../assets/portrait-8.jpg" alt="A pegasus in glasses" loading="lazy"><figcaption>A pegasus in glasses</figcaption></figure><figure data-slide hidden><img src="../assets/dance-4.gif" alt="Keeping the beat" loading="lazy"><figcaption>Keeping the beat</figcaption></figure><figure data-slide hidden><img src="../assets/portrait-avator.png" alt="Gunpowder’s portrait" loading="lazy"><figcaption>Gunpowder’s portrait</figcaption></figure><figure data-slide hidden><img src="../assets/sit.gif" alt="Taking a break" loading="lazy"><figcaption>Taking a break</figcaption></figure><figure data-slide hidden><img src="../assets/portrait-7.jpg" alt="Above the clouds" loading="lazy"><figcaption>Above the clouds</figcaption></figure><figure data-slide hidden><img src="../assets/portrait-avator2.png" alt="Pegasus Bluie’s portrait" loading="lazy"><figcaption>Pegasus Bluie’s portrait</figcaption></figure><figure data-slide hidden><img src="../assets/stand.gif" alt="Pixel pony" loading="lazy"><figcaption>Pixel pony</figcaption></figure></div>
+    <div class="gallery-info"><h2 id="album-title">Sketchbook</h2><div class="gallery-controls"><button type="button" data-step="-1" aria-label="Previous image">←</button><output aria-live="polite">1 / 15</output><button type="button" data-step="1" aria-label="Next image">→</button></div><a href="https://gallery.hachile.org/">Visit the gallery ↗</a></div>
   </div></dialog>
   <dialog id="mail" class="modal" aria-labelledby="mail-title"><button class="close" type="button" data-close aria-label="Close">×</button><div class="mail-content">
     <p class="location">Cloudsdale Post</p><h2 id="mail-title">Mailbox</h2>

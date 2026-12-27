@@ -1,8 +1,7 @@
 const root = document.documentElement;
-const english = root.lang === 'en';
 const viewButtons = document.querySelectorAll('[data-view-choice]');
 const lightButton = document.querySelector('[data-light-switch]');
-const roomModule = new URL('room/engine.js', document.currentScript.src);
+const roomModule = new URL('room/engine.js?v=atelier-2', document.currentScript.src);
 let roomLoad;
 
 function remembered(key) {
@@ -24,12 +23,34 @@ function showView(value) {
 }
 
 function setLight(value) {
-  const night = value === 'night';
-  root.dataset.light = night ? 'night' : 'day';
-  lightButton.setAttribute('aria-pressed', String(night));
-  lightButton.setAttribute('aria-label', english ? 'Night scene' : '夜景模式');
-  lightButton.querySelector('[data-light-text]').textContent = english ? 'Night' : '夜景';
+  lightButton.value = ['day','night'].includes(value) ? value : 'auto';
+  const hour = new Date().getHours();
+  const auto = hour < 6 || hour >= 18 ? 'night' : 'day';
+  const mode = lightButton.value === 'auto' ? auto : lightButton.value;
+  if (root.dataset.light !== mode) root.dataset.light = mode;
 }
+setInterval(() => setLight(lightButton.value), 60000);
+
+const menu = document.querySelector('.menu');
+const nav = document.querySelector('.nav');
+const details = [...document.querySelectorAll('details')];
+function toggleNav(open) {
+  menu.setAttribute('aria-expanded',String(open));
+  nav.classList.toggle('expanded',open);
+}
+document.addEventListener('click',event=>{
+  toggleNav(menu.contains(event.target) && !nav.classList.contains('expanded'));
+  for(const item of details) if (!item.contains(event.target)) item.open = false;
+  if (event.target.closest('[data-room-home]') && root.dataset.view === 'journal') {
+    showView('scene');
+    remember('view','scene');
+  }
+},true);
+document.addEventListener('keydown',event=>{
+  if (event.key !== 'Escape') return;
+  toggleNav(false);
+  for(const item of details) item.open=false;
+});
 
 showView(remembered('view'));
 setLight(remembered('light'));
@@ -39,9 +60,9 @@ for (const button of viewButtons) {
     remember('view', root.dataset.view);
   });
 }
-lightButton.addEventListener('click', () => {
-  setLight(root.dataset.light === 'day' ? 'night' : 'day');
-  remember('light', root.dataset.light);
+lightButton.addEventListener('change', () => {
+  setLight(lightButton.value);
+  remember('light',lightButton.value);
 });
 
 for (const link of document.querySelectorAll('a[data-open]')) {
@@ -50,6 +71,9 @@ for (const link of document.querySelectorAll('a[data-open]')) {
     const dialog = document.getElementById(link.dataset.open);
     if (typeof dialog?.showModal !== 'function') return;
     event.preventDefault();
+    if(dialog === album && link.dataset.slideIndex !== undefined) {
+      turnPage(Number(link.dataset.slideIndex)-current);
+    }
     dialog.showModal();
   });
 }

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f6f5ed">
+  <meta name="theme-color" content="#100f1b">
   <title>云中城 | 天蓝晨风</title>
   <meta name="description" content="我是天蓝晨风，一只住在云中城的蓝色小天马。来看看我的画册，听听我喜欢的音乐，也可以给我留言。">
   <link rel="canonical" href="https://cloud.hachile.org/">
@@ -11,53 +11,69 @@
   <link rel="alternate" hreflang="en" href="https://cloud.hachile.org/en/">
   <link rel="icon" type="image/png" href="./assets/mark.png">
   <meta property="og:image" content="https://cloud.hachile.org/assets/room-poster.webp">
-  <link rel="stylesheet" href="./style.css?v=cottage-1">
-  <script defer src="./cloud.js?v=cottage-1"></script>
-  <noscript><style>.view-switch,.room-tools{display:none!important}.journal{display:grid!important}</style></noscript>
+  <link rel="stylesheet" href="./style.css?v=atelier-2">
+  <script defer src="./cloud.js?v=atelier-2"></script>
+  <link rel="modulepreload" href="./room/vendor/three.module.min.js">
+  <noscript><style>.view-switch,.room-tools,.panels,.room-stage canvas{display:none!important}.room-pin{visibility:visible!important}</style></noscript>
 </head>
 <body>
   <a class="skip" href="#main">跳到正文</a>
   <header class="masthead">
-    <a class="brand" href="./" aria-label="云中城 | 天蓝晨风"><img src="./assets/mark.png" alt="" width="36" height="36"><span>Cloudsdale</span></a>
-    <nav class="nav" aria-label="主导航">
-      <a href="#main">云中城</a>
-      <a class="" href="https://gallery.hachile.org/" data-open="album">小马画册</a>
-      <a class="" href="https://home.hachile.org/#discussion" data-open="mail">来信</a>
-    </nav>
-    <div class="utility">
-      <div class="view-switch" role="group" aria-label="浏览方式">
-        <button type="button" data-view-choice="scene" aria-pressed="true">场景</button>
-        <button type="button" data-view-choice="journal" aria-pressed="false">手记</button>
+    <div class="bar">
+      <a class="brand" data-room-home href="#main" aria-label="云中城 | 天蓝晨风">
+        <img src="./assets/studio.webp" alt="" width="50" height="50">
+        <span><strong>天蓝晨风</strong><small>Skyblue Mornbreeze</small></span>
+      </a>
+      <nav id="navigation" class="nav" aria-label="主导航">
+        <a href="#main" data-room-home>首页</a>
+        <a class="" href="https://sky.hachile.org/" data-open="works">工作室</a>
+        <a class="" href="https://gallery.hachile.org/" data-open="album">角色画廊</a>
+        <a class="" href="https://home.hachile.org/#discussion" data-open="mail">联系我</a>
+      </nav>
+      <div class="utility">
+        <details class="languages"><summary aria-label="语言">中文</summary>
+          <div><a href="./" lang="zh-CN">简体中文</a><a href="en/" lang="en">English</a></div>
+        </details>
+        <div class="view-switch" role="group" aria-label="浏览方式">
+          <button type="button" data-view-choice="scene" aria-pressed="true">小屋</button>
+          <button type="button" data-view-choice="journal" aria-pressed="false">经典</button>
+        </div>
+        <button type="button" class="menu" aria-label="主菜单" aria-controls="navigation" aria-expanded="false">☰</button>
       </div>
-      <a class="lang" href="en/" hreflang="en" lang="en" aria-label="English">EN</a>
     </div>
   </header>
   <main id="main" class="wrap">
     <section class="scene" aria-labelledby="scene-title">
+      <h1 id="scene-title" class="sr">云中城小屋</h1>
       <div class="room-stage" data-room>
         <picture class="room-poster">
-          <source media="(max-width: 680px)" srcset="./assets/room-poster-mobile.webp">
-          <img src="./assets/room-poster.webp" alt="天蓝晨风的云中城小屋，拱窗外是云海，窗边摆着画架和书桌。" fetchpriority="high">
+          <source media="(max-aspect-ratio: 4/5)" srcset="./assets/room-poster-mobile.webp?v=2">
+          <img src="./assets/room-poster.webp?v=2" alt="拱窗前是我的书桌，左边墙上贴着十五张小马画像，右边镜柜上摆着场记板和画册。" fetchpriority="high">
         </picture>
         <canvas data-room-canvas tabindex="0" aria-label="云中城小屋三维视图" aria-describedby="camera-help"></canvas>
-        <a class="room-pin" href="https://pony.hachile.org/#about" data-open="profile" data-room-pin="profile"><i aria-hidden="true"></i>天蓝晨风</a>
-        <a class="room-pin" href="https://gallery.hachile.org/" data-open="album" data-room-pin="album"><i aria-hidden="true"></i>小马画册</a>
-        <a class="room-pin" href="https://home.hachile.org/#discussion" data-open="mail" data-room-pin="mail"><i aria-hidden="true"></i>云端信箱</a>
-      </div>
-      <div class="room-bar">
-        <div class="room-caption">
-          <h1 id="scene-title">云中城小屋</h1>
-          <p class="camera-help" id="camera-help"><span class="drag-help">拖动或用方向键环顾，点击屋内物件。</span><span class="touch-help">左右滑动环顾，轻点屋内物件。</span></p>
-          <p class="still-help">点选天蓝、画册或信箱。</p>
-        </div>
-        <div class="room-tools">
-          <div class="room-zoom" role="group" aria-label="镜头距离">
-            <button type="button" data-room-zoom="out" aria-label="拉远镜头" title="拉远镜头">−</button>
-            <button type="button" data-room-zoom="in" aria-label="拉近镜头" title="拉近镜头">+</button>
-          </div>
-          <button class="room-reset" type="button" data-room-reset><span aria-hidden="true">⟲</span> 视角归位</button>
-          <button class="light-switch" type="button" data-light-switch aria-pressed="false" aria-label="夜景模式"><span aria-hidden="true">☾</span> <span data-light-text>夜景</span></button>
-        </div>
+        <a class="room-pin" href="https://pony.hachile.org/#about" data-open="profile" data-room-pin="profile">关于天蓝</a>
+        <a class="room-pin" href="https://gallery.hachile.org/" data-open="album" data-room-pin="album">照片墙</a>
+        <a class="room-pin" href="https://home.hachile.org/#discussion" data-open="mail" data-room-pin="mail">云端信箱</a>
+        <a class="room-pin" href="https://sky.hachile.org/" data-open="works" data-room-pin="works">工作室</a>
+        <button type="button" class="room-pin" data-room-pin="lamp" aria-pressed="false">台灯</button>
+        <button type="button" class="room-pin" data-room-pin="spot" aria-pressed="false">壁灯</button>
+        <button class="back" data-room-home type="button">← 回到小屋</button>
+        <select class="time" data-light-switch aria-label="光照">
+          <option value="auto">自动</option>
+          <option value="day">白天</option>
+          <option value="night">夜晚</option>
+        </select>
+        <details class="panels">
+          <summary>如何探索小屋？</summary>
+          <div><p id="camera-help">拖动或按方向键环顾，用滚轮或双指缩放。点相框认识我，点信件留言，点场记板看作品。两盏灯都可以开关。</p>
+          <p>点左墙推近镜头，再点一张画查看。按 Esc 返回。</p>
+          <div class="room-tools">
+            <button type="button" data-room-zoom="out" aria-label="拉远镜头">−</button>
+            <button type="button" data-room-zoom="in" aria-label="拉近镜头">+</button>
+            <button type="button" data-room-reset>复位</button>
+            <button type="button" data-room-motion aria-pressed="true">视差</button>
+          </div></div>
+        </details>
       </div>
     </section>
     <section class="journal" id="journal" aria-labelledby="journal-title">
@@ -86,14 +102,21 @@
       <a href="https://home.hachile.org/"><strong>Gunpowder Central</strong><span>在人类世界的我</span><b aria-hidden="true">↗</b></a>
     </div></section>
   </main>
-  <footer class="foot"><span>© Skyblue Mornbreeze</span><a class="" href="https://home.hachile.org/#discussion" data-open="mail">云端信箱 ↗</a><a href="https://site.hachile.org/terms/#works">作品与隐私说明</a></footer>
+  <footer class="foot">
+    <div>© 2026 Skyblue Mornbreeze<br>小马国，云中城</div>
+    <a href="https://site.hachile.org/terms/#works">作品与隐私说明</a>
+  </footer>
+  <dialog id="works" class="modal" aria-labelledby="works-title"><button class="close" type="button" data-close aria-label="关闭">×</button>
+    <p class="location">Cloudsdale</p><h2 id="works-title">天蓝的工作室</h2>
+    <div class="place-list"><a href="https://sky.hachile.org/"><strong>Sky</strong><span>我的小马国地图</span></a><a href="https://pony.hachile.org/"><strong>Pony</strong><span>我的小马手帐和歌单</span></a><a href="https://ponylonia.hachile.org/"><strong>Ponylonia</strong><span>机器小马的梦想</span></a><a href="https://home.hachile.org/"><strong>Gunpowder Central</strong><span>在人类世界的我</span></a></div>
+  </dialog>
   <dialog id="profile" class="modal" aria-labelledby="profile-title"><button class="close" type="button" data-close aria-label="关闭">×</button><div class="profile-layout">
     <img src="./assets/skyblue.webp" alt="天蓝晨风抱着前蹄，侧身展开翅膀。" width="900" height="852" loading="lazy">
     <div><p class="location">Pegasus Bluie</p><h2 id="profile-title">天蓝晨风</h2><p>在小马社群，我也叫 Pegasus Bluie。朋友们平常喊我天蓝、小蓝，或是 Skyblue。</p><p>出门时喜欢带着天琴心弦的布偶拍照。回到家，我练习画画，尝试写小马故事，也学着做电子音乐。</p><p>在人类世界，我在同济大学学习机器人。我想有一天能造出一匹像 Sweetiebot 那样的机器小马。</p><a class="action" href="https://pony.hachile.org/">翻开我的手帐 ↗</a></div>
   </div></dialog>
   <dialog id="album" class="modal" aria-labelledby="album-title"><button class="close" type="button" data-close aria-label="关闭">×</button><div class="gallery-layout">
-    <div class="gallery-photo"><figure data-slide ><img src="./assets/cloud-portrait.webp" alt="天蓝晨风趴在白云上，一侧翅膀从身后探出。" loading="lazy"><figcaption>趴在云端</figcaption></figure><figure data-slide hidden><img src="./assets/studio.webp" alt="粉色背景里，天蓝晨风抬起前蹄，眼睛里闪着星星。" loading="lazy"><figcaption>星星眼</figcaption></figure><figure data-slide hidden><img src="./assets/sketchbook.webp" alt="一只戴着圆墨镜的小天马，金色鬃毛垂在镜框旁。" loading="lazy"><figcaption>戴上圆墨镜</figcaption></figure><figure data-slide hidden><img src="./assets/skyblue.webp" alt="天蓝晨风抱着前蹄，侧身展开翅膀。" loading="lazy"><figcaption>展翅</figcaption></figure></div>
-    <div class="gallery-info"><h2 id="album-title">小马画册</h2><div class="gallery-controls"><button type="button" data-step="-1" aria-label="上一张">←</button><output aria-live="polite">1 / 4</output><button type="button" data-step="1" aria-label="下一张">→</button></div><a href="https://gallery.hachile.org/">前往画廊 ↗</a></div>
+    <div class="gallery-photo"><figure data-slide ><img src="./assets/cloud-portrait.webp" alt="天蓝晨风趴在白云上，一侧翅膀从身后探出。" loading="lazy"><figcaption>趴在云端</figcaption></figure><figure data-slide hidden><img src="./assets/studio.webp" alt="粉色背景里，天蓝晨风抬起前蹄，眼睛里闪着星星。" loading="lazy"><figcaption>星星眼</figcaption></figure><figure data-slide hidden><img src="./assets/sketchbook.webp" alt="一只戴着圆墨镜的小天马，金色鬃毛垂在镜框旁。" loading="lazy"><figcaption>戴上圆墨镜</figcaption></figure><figure data-slide hidden><img src="./assets/skyblue.webp" alt="天蓝晨风抱着前蹄，侧身展开翅膀。" loading="lazy"><figcaption>展翅</figcaption></figure><figure data-slide hidden><img src="./assets/fly.gif" alt="飞过云中城" loading="lazy"><figcaption>飞过云中城</figcaption></figure><figure data-slide hidden><img src="./assets/portrait-3.png" alt="起飞之前" loading="lazy"><figcaption>起飞之前</figcaption></figure><figure data-slide hidden><img src="./assets/laugh.gif" alt="笑出声来" loading="lazy"><figcaption>笑出声来</figcaption></figure><figure data-slide hidden><img src="./assets/portrait-6.png" alt="晴空下的天蓝" loading="lazy"><figcaption>晴空下的天蓝</figcaption></figure><figure data-slide hidden><img src="./assets/portrait-8.jpg" alt="小天马的圆眼镜" loading="lazy"><figcaption>小天马的圆眼镜</figcaption></figure><figure data-slide hidden><img src="./assets/dance-4.gif" alt="踩着拍子" loading="lazy"><figcaption>踩着拍子</figcaption></figure><figure data-slide hidden><img src="./assets/portrait-avator.png" alt="Gunpowder 的头像" loading="lazy"><figcaption>Gunpowder 的头像</figcaption></figure><figure data-slide hidden><img src="./assets/sit.gif" alt="歇一会儿" loading="lazy"><figcaption>歇一会儿</figcaption></figure><figure data-slide hidden><img src="./assets/portrait-7.jpg" alt="云海之上" loading="lazy"><figcaption>云海之上</figcaption></figure><figure data-slide hidden><img src="./assets/portrait-avator2.png" alt="Pegasus Bluie 的头像" loading="lazy"><figcaption>Pegasus Bluie 的头像</figcaption></figure><figure data-slide hidden><img src="./assets/stand.gif" alt="像素小马" loading="lazy"><figcaption>像素小马</figcaption></figure></div>
+    <div class="gallery-info"><h2 id="album-title">小马画册</h2><div class="gallery-controls"><button type="button" data-step="-1" aria-label="上一张">←</button><output aria-live="polite">1 / 15</output><button type="button" data-step="1" aria-label="下一张">→</button></div><a href="https://gallery.hachile.org/">前往画廊 ↗</a></div>
   </div></dialog>
   <dialog id="mail" class="modal" aria-labelledby="mail-title"><button class="close" type="button" data-close aria-label="关闭">×</button><div class="mail-content">
     <p class="location">Cloudsdale Post</p><h2 id="mail-title">云端信箱</h2>
