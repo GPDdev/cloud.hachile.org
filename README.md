@@ -49,6 +49,8 @@ node --check room/desk.js
 node --check room/architecture.js
 ```
 
+画墙用 `assets/prints.webp` 显示预览。只有打开画作时，画册才加载对应的原图或动图。更换画作时，先按上述步骤生成 HTML，再在已安装 `sharp` 的 Node.js 环境中运行 `node tools/build-wall.cjs`，将 15 幅画重新排成 5 列 3 行的预览图。普通静态部署无需安装依赖。
+
 ## 素材与许可
 
 角色设定、立绘、Pony Town 像素小马和可爱标记来自站主的 [Pony 主页](https://pony.hachile.org/)，社群身份及兴趣也可参见 [Sky](https://sky.hachile.org/) 与 [Home](https://home.hachile.org/)。窗外的云海全景为本站生成，室内建筑与家具在代码中建模。小屋探索与图文双模式参考了 [Lumaoxuxu](https://cn.lumaoxuxu.com/en/)。

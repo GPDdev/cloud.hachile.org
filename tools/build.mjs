@@ -65,9 +65,13 @@ function render(en) {
   <link rel="alternate" hreflang="en" href="https://cloud.hachile.org/en/">
   <link rel="icon" type="image/png" href="${asset('mark.png')}">
   <meta property="og:image" content="https://cloud.hachile.org/assets/room-poster.webp">
-  <link rel="stylesheet" href="${base}style.css?v=atelier-2">
-  <script defer src="${base}cloud.js?v=atelier-2"></script>
+  <link rel="stylesheet" href="${base}style.css?v=atelier-3">
+  <script defer src="${base}cloud.js?v=atelier-3"></script>
+  <link rel="modulepreload" href="${base}room/engine.js?v=atelier-3">
+  <link rel="modulepreload" href="${base}room/model.js?v=atelier-3">
   <link rel="modulepreload" href="${base}room/vendor/three.module.min.js">
+  <link rel="modulepreload" href="${base}room/architecture.js">
+  <link rel="modulepreload" href="${base}room/desk.js">
   <noscript><style>.view-switch,.room-tools,.panels,.room-stage canvas{display:none!important}.room-pin{visibility:visible!important}</style></noscript>
 </head>
 <body>

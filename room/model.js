@@ -74,8 +74,8 @@ function buildWall(scene, kit) {
   const palette = ['#cad4e7','#374065','#ffdeb4','#ebd5f8','#ffeff1','#445864','#fce5d0'];
   const angles = [-6,7,-3,6,-8,5,-7,4,-6,7,-4,6,-5,3,-6];
   const offsets = [-.06,.046,0,.054,-.071,.04,-.053,.08,-.036,.089,.025,.076,-.022,.047,.04];
-  const frames = [...document.querySelectorAll('[data-slide] img')];
-  frames.forEach((img,i)=>{
+  const map = kit.texture('prints.webp');
+  for(let i=0; i<15; i++) {
     const row = Math.floor(i/5), col = i%5;
     const photo = group(wall, (col-2)*.643 + Math.sin(i*12.8)*.022, [.68,-.19,-.909][row]+offsets[i],.01);
     photo.userData.slide = i;
@@ -84,15 +84,21 @@ function buildWall(scene, kit) {
     add(photo,cube,cream,0,0,0,size+.026,size+.026,.017).castShadow = true;
     const paper = clay(palette[i%palette.length]);
     add(photo,plane,paper,0,0,.009,size,size);
-    const map = kit.texture(img.src.split('/').pop());
+    // Give each print its own UV square in the shared contact sheet.
+    const print = plane.clone();
+    const uv = print.attributes.uv;
+    for (let n=0; n<uv.count; n++) {
+      const u=(4+216*uv.getX(n))/224, v=(4+216*uv.getY(n))/224;
+      uv.setXY(n,(col+u)/5,(2-row+v)/3);
+    }
     const ink = clay('#e6dcef',{map,emissiveMap:map,alphaTest:.5});
-    const art = add(photo,plane,ink,0,0,.012,size,size);
-    photos.push({art,paper,photo,size});
+    const art = add(photo,print,ink,0,0,.012,size,size);
+    photos.push({art,paper,photo});
     const edge = col%2 ? -1 : 1;
     for (const sign of (i%4 === 3 ? [-1,1] : [edge])) {
       add(photo,plane,tape,sign*size*.27,size*.5+.01,.016,.137,.05).rotation.z = -sign*.24;
     }
-  });
+  }
   bevel(spot,bronze,0,.141,-.23,.272,.172,.198,.018);
   add(spot,cube,bronze,0,.145,-.026,.07,.052,.29);
   add(spot,new T.CylinderGeometry(.063,.141,.235,24),bronze,0,.032,.083);
@@ -112,14 +118,6 @@ function buildWall(scene, kit) {
   return {
     wall,spot,illuminate,
     toggle: () => illuminate(!lit),
-    fit() {
-      for(const {art,size} of photos) {
-        const image = art.material.map.image;
-        if (!image) continue;
-        const ratio = image.width/image.height;
-        art.scale.set(size*Math.min(ratio,1),size*Math.min(1/ratio,1),1);
-      }
-    },
     highlight(index) {
       photos.forEach(({photo,art,paper},i)=>{
         const active = i === index;
@@ -302,7 +300,8 @@ export function buildRoom(scene, {assetURL}) {
   }
   setNight(false);
   return {
-    targets,pickables,setNight,ready:ready.then(()=>{gallery.fit();desk.update(0);}),
+    targets,pickables,setNight,ready,
+    onTexture(callback) { manager.onProgress=callback; },
     toggleLight(name){return switches[name]=name==='spot'?gallery.toggle():desk.toggleLamp();},
     lightStatus(name){return switches[name];},
     highlightSlide:gallery.highlight,

@@ -1,7 +1,7 @@
 const root = document.documentElement;
 const viewButtons = document.querySelectorAll('[data-view-choice]');
 const lightButton = document.querySelector('[data-light-switch]');
-const roomModule = new URL('room/engine.js?v=atelier-2', document.currentScript.src);
+const roomModule = new URL('room/engine.js?v=atelier-3', document.currentScript.src);
 let roomLoad;
 
 function remembered(key) {

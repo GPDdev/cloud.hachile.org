@@ -1,5 +1,5 @@
 import * as THREE from './vendor/three.module.min.js';
-import { buildRoom } from './model.js?v=atelier-2';
+import { buildRoom } from './model.js?v=atelier-3';
 
 const clamp = THREE.MathUtils.clamp;
 const assetURL = name => new URL('../assets/' + name, import.meta.url).href;
@@ -36,7 +36,9 @@ async function startRoom(room) {
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(41, 1, 0.12, 100);
   const model = buildRoom(scene, { assetURL });
-  await model.ready;
+  // A slow poster or print must not prevent the room from being navigable.
+  await Promise.race([model.ready, new Promise(resolve => setTimeout(resolve, 1500))]);
+  model.update(0);
   const wanted = { ...home };
   const current = { ...home };
   const aim = new THREE.Vector3();
@@ -550,6 +552,7 @@ async function startRoom(room) {
   }
   document.addEventListener('visibilitychange', schedule);
   reducedMotion.addEventListener('change', () => setMotion(!reducedMotion.matches));
+  model.onTexture(schedule);
   applyEnvironment();
 }
 
